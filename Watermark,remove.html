@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Video</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#2f6;font-family:ui-monospace,Menlo,monospace;min-height:100vh;overflow:hidden}
+section{display:none;position:fixed;inset:0;padding:24px;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+section.on{display:flex}
+#start{background:#111;color:#fff;font-family:system-ui}
+button{font:600 18px system-ui;padding:14px 34px;border-radius:30px;border:0;background:#fff;color:#000}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%;min-height:104px}#grid b{aspect-ratio:1;border-radius:4px;filter:blur(2px)}
+#log{width:100%;height:36vh;overflow:hidden;font-size:13px;line-height:1.7;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;direction:ltr}
+h1{color:#f33;font-size:30px}
+.bar{width:100%;height:10px;background:#222}.bar i{display:block;height:100%;width:0;background:#f33}
+#hack.flash{animation:f .25s 6}@keyframes f{50%{background:#500}}
+#end{background:#fff;color:#111;font-family:system-ui}
+</style>
+</head>
+<body>
+<section id="start" class="on"><div style="font-size:60px">▶️</div><p>Tap to watch the video</p><button id="go">Play</button></section>
+<section id="hack"><h1>⚠ YOUR PHONE HAS BEEN HACKED</h1><p id="info" style="color:#fff;font-size:13px"></p><div id="grid"></div><div id="log"></div><div class="bar"><i id="p"></i></div><p id="s" style="color:#fff"></p></section>
+<section id="end"><div style="font-size:70px">😂</div><h2>Gotcha! It's a prank</h2><p>Your phone is safe. Nothing was accessed or copied.</p></section>
+<script>
+var lines=["$ establishing remote connection...","[OK] tunnel open on port 4444","[OK] firewall bypassed","[OK] root access granted","$ dump contacts.db","$ sync /DCIM/Camera","[!] front camera: ACTIVE","[!] microphone: RECORDING","$ export messages.db","$ decrypt saved_passwords","[OK] upload started"];
+var st=["Copying photos","Exporting contacts","Recording camera","Uploading files"];
+var u=navigator.userAgent,dev=/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':'Mobile device';
+function r(n){return Math.floor(Math.random()*n)}
+function show(id){document.querySelectorAll('section').forEach(function(e){e.className=e.id===id?'on':''})}
+document.getElementById('go').onclick=function(){
+  show('hack');var h=document.getElementById('hack');h.classList.add('flash');
+  var t=0,log=document.getElementById('log'),g=document.getElementById('grid');
+  document.getElementById('info').textContent='Target: '+dev+' | IP: 185.'+r(255)+'.'+r(255)+'.'+r(255);
+  var timer=setInterval(function(){
+    t++;
+    var d=document.createElement('div');d.textContent=t<=lines.length?lines[t-1]:'sending IMG_'+(1000+r(9000))+'.jpg ... done';
+    log.appendChild(d);if(t%2===0&&g.children.length<18){var c=document.createElement('b');c.style.background='linear-gradient('+r(360)+'deg,hsl('+r(360)+',35%,45%),hsl('+r(360)+',30%,20%))';g.appendChild(c)}
+    if(log.children.length>12)log.removeChild(log.firstChild);
+    document.getElementById('p').style.width=Math.min(t*2,100)+'%';
+    document.getElementById('s').textContent=st[Math.floor(t/9)%st.length]+' '+Math.min(t*2,100)+'%';
+    try{if(t%4===0&&navigator.vibrate)navigator.vibrate(200)}catch(e){}
+    if(t>=50){clearInterval(timer);show('end')}
+  },350);
+};
+</script>
+</body>
+</html>
