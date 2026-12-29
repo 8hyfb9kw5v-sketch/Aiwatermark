@@ -1,0 +1,2 @@
+# Aiwatermark
+Ai.Watermark.remove
